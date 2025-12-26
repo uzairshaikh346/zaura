@@ -40,12 +40,18 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
   switch (action.type) {
     case 'ADD_ITEM': {
       const { product, size, color, quantity = 1 } = action.payload;
-      const existingItemIndex = state.items.findIndex(
-        item => 
-          item.product._id === product._id && 
-          item.selectedSize === size && 
-          item.selectedColor === color
-      );
+
+      // For products without size/color (like jewelry), only match by product ID
+      const existingItemIndex = size || color
+        ? state.items.findIndex(
+            item =>
+              item.product._id === product._id &&
+              item.selectedSize === size &&
+              item.selectedColor === color
+          )
+        : state.items.findIndex(
+            item => item.product._id === product._id
+          );
 
       if (existingItemIndex > -1) {
         const updatedItems = [...state.items];
@@ -53,8 +59,13 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
         return { ...state, items: updatedItems };
       }
 
+      // Generate ID based on whether size/color exist
+      const id = size || color
+        ? `${product._id}-${size}-${color}`
+        : `${product._id}`;
+
       const newItem: CartItem = {
-        id: `${product._id}-${size}-${color}`,
+        id,
         product,
         quantity,
         selectedSize: size,
@@ -131,13 +142,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const addItem = async (product: Product, size: string, color: string, quantity = 1) => {
     dispatch({ type: 'SET_ADDING_TO_CART', payload: true });
-    
+
     // Simulate API call delay for better UX
     await new Promise(resolve => setTimeout(resolve, 500));
-    
+
     dispatch({ type: 'ADD_ITEM', payload: { product, size, color, quantity } });
     dispatch({ type: 'SET_ADDING_TO_CART', payload: false });
-    
+
     // Show success toast
     showToast(`${product.name} added to cart!`, 'success');
   };

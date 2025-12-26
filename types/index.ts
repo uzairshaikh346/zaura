@@ -7,11 +7,6 @@ export interface Product {
   images?: string[];
   category: string;
   description: string;
-  features: string[];
-  sizes: string[];
-  colors: string[];
-  rating: number;
-  reviewCount: number;
   inStock: boolean;
 }
 

@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
-import { ShoppingBag, User, Menu, X } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShoppingCart, X, Menu } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 const Navbar = () => {
   const { getTotalItems, toggleCart } = useCart();
@@ -16,115 +16,104 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white shadow-sm border-b border-neutral-200">
-      <div className="container-custom">
-        <div className="flex items-center justify-between h-16">
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={toggleMobileMenu}
-              className="p-2 rounded-md text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-brand-500"
-              aria-label="Toggle mobile menu"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
+    <header className="sticky top-0 z-50 bg-[#F4EDE4] border-b border-[#DCC6A5]/30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <Link href="/" className="text-2xl font-serif font-bold text-neutral-900 hover:text-brand-600 transition-colors">
-              LUXE
+            <Link href="/">
+              <Image 
+                className="w-40 font-serif text-[#DCC6A5] cursor-pointer" 
+                src="/logo.png"
+                alt="Zaura Logo"
+                width={900}
+                height={600}
+              />
             </Link>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="/" className="text-neutral-700 hover:text-brand-600 font-medium transition-colors">
+          <nav className="hidden md:flex space-x-8">
+            <a href="/" className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium">
               Home
-            </Link>
-            <Link href="/products" className="text-neutral-700 hover:text-brand-600 font-medium transition-colors">
+            </a>
+            <a href="/shop" className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium">
               Shop
-            </Link>
-            <Link href="/about" className="text-neutral-700 hover:text-brand-600 font-medium transition-colors">
+            </a>
+            <a href="/about" className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium">
               About
-            </Link>
-            <Link href="/contact" className="text-neutral-700 hover:text-brand-600 font-medium transition-colors">
+            </a>
+            <a href="/contact" className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium">
               Contact
-            </Link>
-          </div>
+            </a>
+          </nav>
 
-          {/* Right side icons */}
-          <div className="flex items-center space-x-4">
-            <Link
-              href="/auth"
-              className="p-2 text-neutral-600 hover:text-brand-600 transition-colors"
-              aria-label="Account"
-            >
-              <User size={20} />
-            </Link>
+          {/* Right Icons */}
+          <div className="flex items-center space-x-4 sm:space-x-6">
             
-            <Link
-              href="/cart"
-              className="relative p-2 text-neutral-600 hover:text-brand-600 transition-colors"
-              aria-label="View cart"
+            
+           
+            
+            <button 
+              onClick={toggleCart}
+              className="relative text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200"
+              aria-label="Shopping Cart"
             >
-              <ShoppingBag size={20} />
+              <ShoppingCart className="w-5 h-5" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-brand-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-medium">
-                  {totalItems > 99 ? '99+' : totalItems}
+                <span className="absolute -top-2 -right-2 bg-[#DCC6A5] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-medium">
+                  {totalItems}
                 </span>
               )}
-            </Link>
+            </button>
             
-            <button
-              onClick={toggleCart}
-              className="p-2 text-neutral-600 hover:text-brand-600 transition-colors"
-              aria-label="Quick cart"
+            <button 
+              className="md:hidden text-[#333333]"
+              onClick={toggleMobileMenu}
+              aria-label="Toggle Menu"
             >
-              <div className="w-5 h-5 border-2 border-neutral-400 rounded-full flex items-center justify-center">
-                <div className="w-2 h-2 bg-neutral-400 rounded-full"></div>
-              </div>
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Menu */}
+        {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-neutral-200 bg-white">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              <Link
-                href="/"
-                className="block px-3 py-2 text-neutral-700 hover:text-brand-600 hover:bg-neutral-50 rounded-md font-medium transition-colors"
+          <div className="md:hidden py-4 border-t border-[#DCC6A5]/30">
+            <nav className="flex flex-col space-y-4">
+              <a 
+                href="/" 
+                className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Home
-              </Link>
-              <Link
-                href="/products"
-                className="block px-3 py-2 text-neutral-700 hover:text-brand-600 hover:bg-neutral-50 rounded-md font-medium transition-colors"
+              </a>
+              <a 
+                href="/shop" 
+                className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Shop
-              </Link>
-              <Link
-                href="/about"
-                className="block px-3 py-2 text-neutral-700 hover:text-brand-600 hover:bg-neutral-50 rounded-md font-medium transition-colors"
+              </a>
+              <a 
+                href="/about" 
+                className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 About
-              </Link>
-              <Link
-                href="/contact"
-                className="block px-3 py-2 text-neutral-700 hover:text-brand-600 hover:bg-neutral-50 rounded-md font-medium transition-colors"
+              </a>
+              <a 
+                href="/contact" 
+                className="text-[#333333] hover:text-[#DCC6A5] transition-colors duration-200 font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Contact
-              </Link>
-            </div>
+              </a>
+            </nav>
           </div>
         )}
       </div>
-    </nav>
+    </header>
   );
 };
 

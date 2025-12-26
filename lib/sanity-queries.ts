@@ -11,19 +11,15 @@ export const getAllProducts = async (): Promise<Product[]> => {
     originalPrice,
     image,
     images,
-    category,
     description,
-    features,
+    inStock,
     sizes,
-    colors,
-    rating,
-    reviewCount,
-    inStock
+    colors
   }`;
 
   try {
     const products = await client.fetch(query);
-    
+
     // Transform image URLs
     return products.map((product: any) => ({
       ...product,
@@ -45,21 +41,17 @@ export const getProductById = async (productId: string): Promise<Product | null>
     originalPrice,
     image,
     images,
-    category,
     description,
-    features,
+    inStock,
     sizes,
-    colors,
-    rating,
-    reviewCount,
-    inStock
+    colors
   }`;
 
   try {
     const product = await client.fetch(query, { productId });
-    
+
     if (!product) return null;
-    
+
     // Transform image URLs
     return {
       ...product,
@@ -81,19 +73,15 @@ export const getProductsByCategory = async (category: string): Promise<Product[]
     originalPrice,
     image,
     images,
-    category,
     description,
-    features,
+    inStock,
     sizes,
-    colors,
-    rating,
-    reviewCount,
-    inStock
+    colors
   }`;
 
   try {
     const products = await client.fetch(query, { category });
-    
+
     // Transform image URLs
     return products.map((product: any) => ({
       ...product,
@@ -115,19 +103,15 @@ export const searchProducts = async (searchTerm: string): Promise<Product[]> => 
     originalPrice,
     image,
     images,
-    category,
     description,
-    features,
+    inStock,
     sizes,
-    colors,
-    rating,
-    reviewCount,
-    inStock
+    colors
   }`;
 
   try {
     const products = await client.fetch(query, { searchTerm: `*${searchTerm}*` });
-    
+
     // Transform image URLs
     return products.map((product: any) => ({
       ...product,

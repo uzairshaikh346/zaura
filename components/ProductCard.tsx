@@ -18,17 +18,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    
+
     if (isAddingToCart) return;
-    
+
     setIsAddingToCart(true);
-    
+
     try {
-      // Add with default selections (first available size and color)
-      const defaultSize = product.sizes[0];
-      const defaultColor = product.colors[0];
-      
-      await addItem(product, defaultSize, defaultColor, 1);
+      // Add the product with empty size and color (for jewelry store)
+      await addItem(product, '', '', 1);
       openCart();
     } catch (error) {
       console.error('Error adding to cart:', error);
@@ -64,19 +61,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           className="product-image"
           priority={false}
         />
-        
-        {/* Sale badge */}
-        {product.originalPrice && (
-          <div className="absolute top-3 left-3 bg-brand-600 text-white text-xs font-medium px-2 py-1 rounded">
-            SALE
-          </div>
-        )}
+
+
 
         {/* Quick add to cart button */}
         <button
           onClick={handleAddToCart}
           disabled={isAddingToCart || state.isAddingToCart}
-          className="absolute bottom-3 right-3 bg-white hover:bg-brand-600 hover:text-white text-neutral-900 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="absolute bottom-3 right-3 bg-white hover:bg-[#F4EDE4] hover:text-black text-neutral-900 p-2 rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brand-500 disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Add to cart"
         >
           {isAddingToCart || state.isAddingToCart ? (
@@ -91,14 +83,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <h3 className="font-medium text-neutral-900 mb-1 line-clamp-2">
           {product.name}
         </h3>
-        
-        <div className="flex items-center space-x-1 mb-2">
-          {renderStars(product.rating)}
-          <span className="text-xs text-neutral-500 ml-1">
-            ({product.reviewCount})
-          </span>
-        </div>
-
         <div className="flex items-center space-x-2">
           <span className="text-lg font-semibold text-neutral-900">
             ${product.price.toFixed(2)}
@@ -110,38 +94,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
         </div>
 
-        {/* Color options preview */}
-        {product.colors.length > 1 && (
-          <div className="flex items-center space-x-1 mt-2">
-            {product.colors.slice(0, 4).map((color, index) => (
-              <div
-                key={index}
-                className="w-4 h-4 rounded-full border border-neutral-300"
-                style={{
-                  backgroundColor: color.toLowerCase() === 'black' ? '#000' :
-                                 color.toLowerCase() === 'white' || color.toLowerCase() === 'ivory' || color.toLowerCase() === 'cream' ? '#fff' :
-                                 color.toLowerCase() === 'navy' ? '#1e3a8a' :
-                                 color.toLowerCase() === 'grey' || color.toLowerCase() === 'gray' ? '#6b7280' :
-                                 color.toLowerCase() === 'brown' ? '#92400e' :
-                                 color.toLowerCase() === 'burgundy' ? '#7c2d12' :
-                                 color.toLowerCase() === 'pink' || color.toLowerCase() === 'blush' ? '#ec4899' :
-                                 color.toLowerCase() === 'gold' ? '#d97706' :
-                                 color.toLowerCase() === 'silver' ? '#9ca3af' :
-                                 color.toLowerCase() === 'rose gold' ? '#f59e0b' :
-                                 color.toLowerCase() === 'camel' || color.toLowerCase() === 'tan' ? '#d2691e' :
-                                 color.toLowerCase() === 'forest green' ? '#166534' :
-                                 '#6b7280'
-                }}
-                title={color}
-              />
-            ))}
-            {product.colors.length > 4 && (
-              <span className="text-xs text-neutral-500">
-                +{product.colors.length - 4}
-              </span>
-            )}
-          </div>
-        )}
+
       </div>
     </Link>
   );

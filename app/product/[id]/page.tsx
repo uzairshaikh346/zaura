@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, Plus, Minus, ShoppingBag, Heart, Share2, ArrowLeft, Loader2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Star, Plus, Minus, ShoppingBag, Heart, Share2, ArrowLeft, Loader2, Check, Award, Shield, Sparkles } from 'lucide-react';
 import { Product } from '@/types';
 import { getProductById } from '@/lib/sanity-queries';
 import { useCart } from '@/context/CartContext';
@@ -12,18 +13,15 @@ import { useCart } from '@/context/CartContext';
 export default function ProductDetail() {
   const params = useParams();
   const productId = params.id as string;
-  
+
   const { addItem, openCart, state } = useCart();
-  
+
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
-  const [selectedSize, setSelectedSize] = useState('');
-  const [selectedColor, setSelectedColor] = useState('');
   const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState('description');
   const [isAddingToCart, setIsAddingToCart] = useState(false);
-  const [errors, setErrors] = useState<{ size?: string; color?: string }>({});
+  const [showSuccess, setShowSuccess] = useState(false);
 
   // Fetch product data from Sanity
   useEffect(() => {
@@ -32,12 +30,6 @@ export default function ProductDetail() {
         setLoading(true);
         const productData = await getProductById(productId);
         setProduct(productData);
-        
-        // Set default selections
-        if (productData) {
-          setSelectedSize(productData.sizes[0] || '');
-          setSelectedColor(productData.colors[0] || '');
-        }
       } catch (error) {
         console.error('Error fetching product:', error);
       } finally {
@@ -50,33 +42,18 @@ export default function ProductDetail() {
     }
   }, [productId]);
 
-  const validateSelections = () => {
-    const newErrors: { size?: string; color?: string } = {};
-    
-    if (!selectedSize) {
-      newErrors.size = 'Please select a size';
-    }
-    
-    if (!selectedColor) {
-      newErrors.color = 'Please select a color';
-    }
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
   const handleAddToCart = async () => {
-    if (!validateSelections()) {
-      return;
-    }
-    
     if (isAddingToCart) return;
-    
+
     setIsAddingToCart(true);
-    
+
     try {
-      await addItem(product!, selectedSize, selectedColor, quantity);
-      openCart();
+      await addItem(product!, '', '', quantity);
+      setShowSuccess(true);
+      setTimeout(() => {
+        openCart();
+        setShowSuccess(false);
+      }, 1000);
     } catch (error) {
       console.error('Error adding to cart:', error);
     } finally {
@@ -91,104 +68,192 @@ export default function ProductDetail() {
         size={16}
         className={`${
           i < Math.floor(rating)
-            ? 'text-yellow-400 fill-current'
+            ? 'text-[#DCC6A5] fill-current'
             : i < rating
-            ? 'text-yellow-400 fill-current opacity-50'
-            : 'text-neutral-300'
+            ? 'text-[#DCC6A5] fill-current opacity-50'
+            : 'text-[#DCC6A5]/30'
         }`}
       />
     ));
   };
 
-  const getColorStyle = (color: string) => {
-    const colorMap: { [key: string]: string } = {
-      'black': '#000000',
-      'white': '#ffffff',
-      'ivory': '#fffff0',
-      'cream': '#f5f5dc',
-      'navy': '#1e3a8a',
-      'grey': '#6b7280',
-      'gray': '#6b7280',
-      'brown': '#92400e',
-      'burgundy': '#7c2d12',
-      'pink': '#ec4899',
-      'blush': '#ec4899',
-      'gold': '#d97706',
-      'silver': '#9ca3af',
-      'rose gold': '#f59e0b',
-      'camel': '#d2691e',
-      'tan': '#d2691e',
-      'forest green': '#166534',
-    };
-    
-    return colorMap[color.toLowerCase()] || '#6b7280';
+  // Animation Variants
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 40 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const }
+    }
+  };
+
+  const fadeInLeft = {
+    hidden: { opacity: 0, x: -40 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const }
+    }
+  };
+
+  const fadeInRight = {
+    hidden: { opacity: 0, x: 40 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] as const }
+    }
+  };
+
+  const staggerContainer = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const scaleIn = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.4, ease: [0.4, 0, 0.2, 1] as const }
+    }
   };
 
   if (loading) {
     return (
-      <div className="container-custom py-20 text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600 mx-auto mb-4"></div>
-        <p className="text-neutral-600">Loading product...</p>
+      <div className="min-h-screen bg-[#F4EDE4] py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-center">
+            <motion.div 
+              className="w-16 h-16 border-4 border-[#DCC6A5] border-t-transparent rounded-full mb-4"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+            />
+            <p className="text-[#4B4B4B]">Loading product...</p>
+          </div>
+        </div>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="container-custom py-20 text-center">
-        <h1 className="text-2xl font-serif font-bold mb-4">Product Not Found</h1>
-        <p className="text-neutral-600 mb-8">The product you&apos;re looking for doesn&apos;t exist.</p>
-        <Link href="/products" className="btn-primary">
-          Back to Products
-        </Link>
+      <div className="min-h-screen bg-[#F4EDE4] py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <h1 
+              className="text-3xl font-serif text-[#DCC6A5] mb-4"
+              style={{ fontFamily: 'Playfair Display, serif' }}
+            >
+              Product Not Found
+            </h1>
+            <p className="text-[#4B4B4B] mb-8">The product you&apos;re looking for doesn&apos;t exist.</p>
+            <Link href="/shop">
+              <motion.button 
+                className="bg-[#DCC6A5] hover:bg-[#d4ba92] text-white px-8 py-3 rounded-lg font-medium transition-colors"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Back to Shop
+              </motion.button>
+            </Link>
+          </motion.div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen py-8">
-      <div className="container-custom">
+    <div className="min-h-screen bg-[#F4EDE4] py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <div className="flex items-center space-x-2 text-sm text-neutral-600 mb-8">
-          <Link href="/" className="hover:text-brand-600">Home</Link>
+        <motion.div 
+          className="flex items-center space-x-2 text-sm text-[#4B4B4B] mb-6"
+          initial="hidden"
+          animate="visible"
+          variants={fadeInUp}
+        >
+          <Link href="/" className="hover:text-[#DCC6A5] transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/products" className="hover:text-brand-600">Products</Link>
+          <Link href="/shop" className="hover:text-[#DCC6A5] transition-colors">Shop</Link>
           <span>/</span>
-          <span className="text-neutral-900">{product.name}</span>
-        </div>
+          <span className="text-[#000000]">{product.name}</span>
+        </motion.div>
 
         {/* Back Button */}
-        <Link
-          href="/products"
-          className="inline-flex items-center space-x-2 text-neutral-600 hover:text-brand-600 mb-8 transition-colors"
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={fadeInUp}
         >
-          <ArrowLeft size={20} />
-          <span>Back to Products</span>
-        </Link>
+          <Link
+            href="/shop"
+            className="inline-flex items-center space-x-2 text-[#4B4B4B] hover:text-[#DCC6A5] mb-8 transition-colors"
+          >
+            <ArrowLeft size={20} />
+            <span>Back to Shop</span>
+          </Link>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Product Images */}
-          <div className="space-y-4">
-            <div className="aspect-square overflow-hidden rounded-lg bg-neutral-100">
-              <Image
-                src={product.images?.[selectedImage] || product.image}
-                alt={product.name}
-                width={600}
-                height={600}
-                className="w-full h-full object-cover"
-                priority
-              />
-            </div>
-            
+          <motion.div 
+            className="space-y-4"
+            initial="hidden"
+            animate="visible"
+            variants={fadeInLeft}
+          >
+            <motion.div 
+              className="aspect-square overflow-hidden rounded-lg bg-white border border-[#DCC6A5]/20 shadow-lg"
+              layoutId="productImage"
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedImage}
+                  initial={{ opacity: 0, scale: 1.1 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
+                  className="w-full h-full"
+                >
+                  <Image
+                    src={product.images?.[selectedImage] || product.image}
+                    alt={product.name}
+                    width={600}
+                    height={600}
+                    className="w-full h-full object-cover"
+                    priority
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </motion.div>
+
             {product.images && product.images.length > 1 && (
-              <div className="grid grid-cols-4 gap-4">
+              <motion.div 
+                className="grid grid-cols-4 gap-4"
+                variants={staggerContainer}
+              >
                 {product.images.map((image, index) => (
-                  <button
+                  <motion.button
                     key={index}
                     onClick={() => setSelectedImage(index)}
-                    className={`aspect-square overflow-hidden rounded-lg border-2 transition-colors ${
-                      selectedImage === index ? 'border-brand-600' : 'border-neutral-200'
+                    className={`aspect-square overflow-hidden rounded-lg border-2 transition-all duration-300 ${
+                      selectedImage === index 
+                        ? 'border-[#DCC6A5] shadow-md' 
+                        : 'border-[#DCC6A5]/20 hover:border-[#DCC6A5]/50'
                     }`}
+                    variants={scaleIn}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
                   >
                     <Image
                       src={image}
@@ -197,193 +262,148 @@ export default function ProductDetail() {
                       height={150}
                       className="w-full h-full object-cover"
                     />
-                  </button>
+                  </motion.button>
                 ))}
-              </div>
+              </motion.div>
             )}
-          </div>
+          </motion.div>
 
           {/* Product Info */}
-          <div className="space-y-6">
-            <div>
-              <h1 className="text-3xl font-serif font-bold text-neutral-900 mb-2">
+          <motion.div 
+            className="space-y-6"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
+            <motion.div variants={fadeInRight}>
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-5 h-5 text-[#DCC6A5]" />
+                <span className="text-[#DCC6A5] text-sm font-medium">{product.category}</span>
+              </div>
+              <h1 
+                className="text-3xl sm:text-4xl font-serif text-[#DCC6A5] mb-4"
+                style={{ fontFamily: 'Playfair Display, serif' }}
+              >
                 {product.name}
               </h1>
-              
-              <div className="flex items-center space-x-4 mb-4">
-                <div className="flex items-center space-x-1">
-                  {renderStars(product.rating)}
-                  <span className="text-sm text-neutral-600 ml-2">
-                    ({product.reviewCount} reviews)
-                  </span>
-                </div>
-              </div>
 
-              <div className="flex items-center space-x-4 mb-6">
-                <span className="text-3xl font-bold text-neutral-900">
-                  ${product.price.toFixed(2)}
+              <div className="flex items-center space-x-4 mb-4">
+                <span className="text-3xl font-bold text-[#000000]">
+                  Rs {product.price.toLocaleString('en-IN')}
                 </span>
                 {product.originalPrice && (
-                  <span className="text-xl text-neutral-500 line-through">
-                    ${product.originalPrice.toFixed(2)}
+                  <span className="text-xl text-[#4B4B4B] line-through">
+                    Rs {product.originalPrice.toLocaleString('en-IN')}
                   </span>
                 )}
               </div>
-            </div>
 
-            {/* Color Selection */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Color</h3>
-              <div className="flex items-center space-x-3">
-                {product.colors.map((color) => (
-                  <button
-                    key={color}
-                    onClick={() => {
-                      setSelectedColor(color);
-                      setErrors(prev => ({ ...prev, color: undefined }));
-                    }}
-                    className={`w-8 h-8 rounded-full border-2 transition-all ${
-                      selectedColor === color
-                        ? 'border-brand-600 ring-2 ring-brand-200'
-                        : 'border-neutral-300 hover:border-neutral-400'
-                    }`}
-                    style={{ backgroundColor: getColorStyle(color) }}
-                    title={color}
-                  />
-                ))}
-              </div>
-              {selectedColor && (
-                <p className="text-sm text-neutral-600 mt-2">Selected: {selectedColor}</p>
-              )}
-              {errors.color && (
-                <p className="text-sm text-red-600 mt-1">{errors.color}</p>
-              )}
-            </div>
+            
+            </motion.div>
 
-            {/* Size Selection */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Size</h3>
-              <div className="grid grid-cols-5 gap-2">
-                {product.sizes.map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => {
-                      setSelectedSize(size);
-                      setErrors(prev => ({ ...prev, size: undefined }));
-                    }}
-                    className={`py-2 px-3 border rounded-md text-sm font-medium transition-colors ${
-                      selectedSize === size
-                        ? 'border-brand-600 bg-brand-50 text-brand-600'
-                        : 'border-neutral-300 hover:border-neutral-400'
-                    }`}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-              {errors.size && (
-                <p className="text-sm text-red-600 mt-1">{errors.size}</p>
-              )}
-            </div>
+            <motion.div 
+              className="border-t border-b border-[#DCC6A5]/20 py-6"
+              variants={fadeInRight}
+            >
+              <h3 className="text-lg font-semibold text-[#000000] mb-3">Description</h3>
+              <p className="text-[#4B4B4B] leading-relaxed">
+                {product.description || "A beautiful piece of jewellery crafted with precision and care. Made from premium materials to ensure lasting beauty and elegance."}
+              </p>
+            </motion.div>
 
             {/* Quantity */}
-            <div>
-              <h3 className="text-lg font-semibold mb-3">Quantity</h3>
+            <motion.div variants={fadeInRight}>
+              <h3 className="text-lg font-semibold text-[#000000] mb-3">Quantity</h3>
               <div className="flex items-center space-x-3">
-                <button
+                <motion.button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-2 border border-neutral-300 rounded-md hover:bg-neutral-50"
+                  className="p-3 border-2 border-[#DCC6A5]/30 rounded-lg hover:bg-[#DCC6A5]/10 transition-colors disabled:opacity-50"
                   disabled={quantity <= 1}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  <Minus size={16} />
-                </button>
-                <span className="text-lg font-medium w-12 text-center">{quantity}</span>
-                <button
+                  <Minus size={18} className="text-[#DCC6A5]" />
+                </motion.button>
+                <span className="text-xl font-semibold text-[#000000] w-16 text-center">{quantity}</span>
+                <motion.button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="p-2 border border-neutral-300 rounded-md hover:bg-neutral-50"
+                  className="p-3 border-2 border-[#DCC6A5]/30 rounded-lg hover:bg-[#DCC6A5]/10 transition-colors"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  <Plus size={16} />
-                </button>
+                  <Plus size={18} className="text-[#DCC6A5]" />
+                </motion.button>
               </div>
-            </div>
+            </motion.div>
 
             {/* Add to Cart */}
-            <div className="space-y-4">
-              <button
+            <motion.div 
+              className="space-y-4"
+              variants={fadeInRight}
+            >
+              <motion.button
                 onClick={handleAddToCart}
-                disabled={isAddingToCart || state.isAddingToCart || !selectedSize || !selectedColor}
-                className="btn-primary w-full flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-[#DCC6A5] hover:bg-[#d4ba92] text-white w-full py-4 rounded-lg font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                disabled={isAddingToCart || state.isAddingToCart}
+                whileHover={{ scale: isAddingToCart ? 1 : 1.02 }}
+                whileTap={{ scale: isAddingToCart ? 1 : 0.98 }}
               >
-                {isAddingToCart || state.isAddingToCart ? (
-                  <Loader2 size={20} className="animate-spin" />
+                {showSuccess ? (
+                  <>
+                    <Check size={20} />
+                    <span>Added to Cart!</span>
+                  </>
+                ) : isAddingToCart || state.isAddingToCart ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin" />
+                    <span>Adding to Cart...</span>
+                  </>
                 ) : (
-                  <ShoppingBag size={20} />
+                  <>
+                    <ShoppingBag size={20} />
+                    <span>Add to Cart</span>
+                  </>
                 )}
-                <span>
-                  {isAddingToCart || state.isAddingToCart ? 'Adding to Cart...' : 'Add to Cart'}
-                </span>
-              </button>
-              
-              <div className="flex space-x-4">
-                <button className="flex-1 btn-secondary flex items-center justify-center space-x-2">
-                  <Heart size={18} />
-                  <span>Add to Wishlist</span>
-                </button>
-                <button className="flex-1 btn-secondary flex items-center justify-center space-x-2">
-                  <Share2 size={18} />
-                  <span>Share</span>
-                </button>
+              </motion.button>
+
+            </motion.div>
+
+            {/* Trust Badges */}
+            <motion.div 
+              className="bg-white border border-[#DCC6A5]/20 rounded-lg p-6 space-y-4"
+              variants={fadeInRight}
+            >
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 bg-[#DCC6A5]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-5 h-5 text-[#DCC6A5]" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-[#000000] mb-1">Certified Authentic</h4>
+                  <p className="text-sm text-[#4B4B4B]">Comes with authenticity certificate</p>
+                </div>
               </div>
-            </div>
-
-            {/* Product Features */}
-            <div className="border-t border-neutral-200 pt-6">
-              <h3 className="text-lg font-semibold mb-3">Key Features</h3>
-              <ul className="space-y-2">
-                {product.features.map((feature, index) => (
-                  <li key={index} className="flex items-center space-x-2 text-neutral-600">
-                    <div className="w-1.5 h-1.5 bg-brand-600 rounded-full" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Product Details Tabs */}
-        <div className="mt-16">
-          <div className="border-b border-neutral-200">
-            <nav className="flex space-x-8">
-              {['description', 'reviews'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  className={`py-4 px-1 border-b-2 font-medium text-sm transition-colors ${
-                    activeTab === tab
-                      ? 'border-brand-600 text-brand-600'
-                      : 'border-transparent text-neutral-500 hover:text-neutral-700'
-                  }`}
-                >
-                  {tab === 'description' ? 'Description' : `Reviews (${product.reviewCount || 0})`}
-                </button>
-              ))}
-            </nav>
-          </div>
-
-          <div className="py-8">
-            {activeTab === 'description' && (
-              <div className="prose max-w-none">
-                <p className="text-neutral-700 leading-relaxed">{product.description}</p>
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 bg-[#DCC6A5]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Award className="w-5 h-5 text-[#DCC6A5]" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-[#000000] mb-1">Premium Quality</h4>
+                  <p className="text-sm text-[#4B4B4B]">Crafted with finest materials</p>
+                </div>
               </div>
-            )}
-
-            {activeTab === 'reviews' && (
-              <div className="space-y-6">
-                <p className="text-neutral-500">Reviews feature coming soon! This product has {product.reviewCount || 0} reviews.</p>
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 bg-[#DCC6A5]/10 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg className="w-5 h-5 text-[#DCC6A5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-[#000000] mb-1">Cash on Delivery</h4>
+                  <p className="text-sm text-[#4B4B4B]">Pay when you receive</p>
+                </div>
               </div>
-            )}
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </div>

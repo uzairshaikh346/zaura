@@ -17,10 +17,29 @@ const playfair = Playfair_Display({
   variable: '--font-playfair',
 });
 
+
 export const metadata: Metadata = {
-  title: "LUXE - Premium Fashion Store",
-  description: "Discover timeless elegance with our curated collection of premium fashion. Quality, sustainability, and style that transcends seasons.",
-  keywords: "fashion, luxury, clothing, designer, premium, style",
+  title: "Zaura - Premium Jewellery Store | Exquisite Designs & Timeless Elegance",
+  description: "Discover Zaura's exquisite collection of premium jewellery. From diamond rings to gold necklaces, experience timeless elegance with certified authentic pieces. Cash on Delivery available across Pakistan.",
+  keywords: [
+    "premium jewellery",
+    "diamond rings",
+    "gold necklaces",
+    "jewellery store Pakistan",
+    "luxury jewellery",
+    "authentic jewellery",
+    "bridal jewellery",
+    "earrings",
+    "bracelets",
+    "cash on delivery",
+    "Zaura jewellery"
+  ],
+  authors: [{ name: "Zaura Jewellers" }],
+  creator: "Zaura",
+  publisher: "Zaura Jewellers",
+  icons: {
+    icon: ["/favicon.ico?v=4"],
+  },
 };
 
 export default function RootLayout({
