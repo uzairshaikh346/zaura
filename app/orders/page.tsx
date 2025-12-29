@@ -17,7 +17,7 @@ export default function OrdersPage() {
         setLoading(true);
         const response = await fetch('/api/orders');
         const data = await response.json();
-        
+
         if (data.success) {
           setOrders(data.data);
         }
@@ -34,7 +34,7 @@ export default function OrdersPage() {
   // Filter orders
   const filteredOrders = orders.filter(order => {
     const matchesStatus = statusFilter === 'all' || order.status === statusFilter;
-    const matchesSearch = 
+    const matchesSearch =
       order.orderNumber.toLowerCase().includes(searchQuery.toLowerCase()) ||
       order.customerName?.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesStatus && matchesSearch;
@@ -103,7 +103,7 @@ export default function OrdersPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4EDE4] flex items-center justify-center">
-        <motion.div 
+        <motion.div
           className="w-16 h-16 border-4 border-[#DCC6A5] border-t-transparent rounded-full"
           animate={{ rotate: 360 }}
           transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -116,7 +116,7 @@ export default function OrdersPage() {
     <div className="min-h-screen bg-[#F4EDE4] py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="mb-8"
           initial="hidden"
           animate="visible"
@@ -124,7 +124,7 @@ export default function OrdersPage() {
         >
           <div className="flex items-center gap-3 mb-2">
             <Sparkles className="w-8 h-8 text-[#DCC6A5]" />
-            <h1 
+            <h1
               className="text-3xl sm:text-4xl font-serif text-[#DCC6A5]"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
@@ -137,7 +137,7 @@ export default function OrdersPage() {
         </motion.div>
 
         {/* Stats Cards */}
-        <motion.div 
+        <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
           initial="hidden"
           animate="visible"
@@ -164,12 +164,12 @@ export default function OrdersPage() {
             },
             {
               title: 'Revenue',
-              value: `Rs ${orders.reduce((sum, o) => sum + o.total, 0).toLocaleString('en-IN')}`,
+              value: `Rs ${orders.reduce((sum, o) => sum + o.total, 0).toLocaleString('en-PK')}`,
               icon: DollarSign,
               color: 'bg-purple-100 text-purple-600'
             }
           ].map((stat, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-sm"
               variants={scaleIn}
@@ -187,7 +187,7 @@ export default function OrdersPage() {
         </motion.div>
 
         {/* Filters & Search */}
-        <motion.div 
+        <motion.div
           className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-sm mb-8"
           initial="hidden"
           animate="visible"
@@ -228,27 +228,27 @@ export default function OrdersPage() {
 
         {/* Orders List */}
         {filteredOrders.length === 0 ? (
-          <motion.div 
+          <motion.div
             className="bg-white rounded-lg border border-[#DCC6A5]/20 p-12 text-center"
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
           >
             <Package className="w-16 h-16 text-[#DCC6A5]/30 mx-auto mb-4" />
-            <h3 
+            <h3
               className="text-xl font-serif text-[#000000] mb-2"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
               No Orders Found
             </h3>
             <p className="text-[#4B4B4B]">
-              {searchQuery || statusFilter !== 'all' 
-                ? 'Try adjusting your filters' 
+              {searchQuery || statusFilter !== 'all'
+                ? 'Try adjusting your filters'
                 : 'No orders have been placed yet'}
             </p>
           </motion.div>
         ) : (
-          <motion.div 
+          <motion.div
             className="space-y-4"
             initial="hidden"
             animate="visible"
@@ -319,7 +319,7 @@ export default function OrdersPage() {
 
         {/* Pagination Info */}
         {filteredOrders.length > 0 && (
-          <motion.div 
+          <motion.div
             className="mt-8 text-center text-[#4B4B4B]"
             initial="hidden"
             animate="visible"

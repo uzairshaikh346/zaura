@@ -130,7 +130,7 @@ export default function ProductDetail() {
       <div className="min-h-screen bg-[#F4EDE4] py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-center">
-            <motion.div 
+            <motion.div
               className="w-16 h-16 border-4 border-[#DCC6A5] border-t-transparent rounded-full mb-4"
               animate={{ rotate: 360 }}
               transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -150,7 +150,7 @@ export default function ProductDetail() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <h1 
+            <h1
               className="text-3xl font-serif text-[#DCC6A5] mb-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
@@ -158,7 +158,7 @@ export default function ProductDetail() {
             </h1>
             <p className="text-[#4B4B4B] mb-8">The product you&apos;re looking for doesn&apos;t exist.</p>
             <Link href="/shop">
-              <motion.button 
+              <motion.button
                 className="bg-[#DCC6A5] hover:bg-[#d4ba92] text-white px-8 py-3 rounded-lg font-medium transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -176,7 +176,7 @@ export default function ProductDetail() {
     <div className="min-h-screen bg-[#F4EDE4] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <motion.div 
+        <motion.div
           className="flex items-center space-x-2 text-sm text-[#4B4B4B] mb-6"
           initial="hidden"
           animate="visible"
@@ -206,13 +206,13 @@ export default function ProductDetail() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Product Images */}
-          <motion.div 
+          <motion.div
             className="space-y-4"
             initial="hidden"
             animate="visible"
             variants={fadeInLeft}
           >
-            <motion.div 
+            <motion.div
               className="aspect-square overflow-hidden rounded-lg bg-white border border-[#DCC6A5]/20 shadow-lg"
               layoutId="productImage"
             >
@@ -238,7 +238,7 @@ export default function ProductDetail() {
             </motion.div>
 
             {product.images && product.images.length > 1 && (
-              <motion.div 
+              <motion.div
                 className="grid grid-cols-4 gap-4"
                 variants={staggerContainer}
               >
@@ -247,8 +247,8 @@ export default function ProductDetail() {
                     key={index}
                     onClick={() => setSelectedImage(index)}
                     className={`aspect-square overflow-hidden rounded-lg border-2 transition-all duration-300 ${
-                      selectedImage === index 
-                        ? 'border-[#DCC6A5] shadow-md' 
+                      selectedImage === index
+                        ? 'border-[#DCC6A5] shadow-md'
                         : 'border-[#DCC6A5]/20 hover:border-[#DCC6A5]/50'
                     }`}
                     variants={scaleIn}
@@ -269,7 +269,7 @@ export default function ProductDetail() {
           </motion.div>
 
           {/* Product Info */}
-          <motion.div 
+          <motion.div
             className="space-y-6"
             initial="hidden"
             animate="visible"
@@ -280,7 +280,7 @@ export default function ProductDetail() {
                 <Sparkles className="w-5 h-5 text-[#DCC6A5]" />
                 <span className="text-[#DCC6A5] text-sm font-medium">{product.category}</span>
               </div>
-              <h1 
+              <h1
                 className="text-3xl sm:text-4xl font-serif text-[#DCC6A5] mb-4"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
@@ -289,19 +289,19 @@ export default function ProductDetail() {
 
               <div className="flex items-center space-x-4 mb-4">
                 <span className="text-3xl font-bold text-[#000000]">
-                  Rs {product.price.toLocaleString('en-IN')}
+                  Rs {product.price.toLocaleString('en-PK')}
                 </span>
                 {product.originalPrice && (
                   <span className="text-xl text-[#4B4B4B] line-through">
-                    Rs {product.originalPrice.toLocaleString('en-IN')}
+                    Rs {product.originalPrice.toLocaleString('en-PK')}
                   </span>
                 )}
               </div>
 
-            
+
             </motion.div>
 
-            <motion.div 
+            <motion.div
               className="border-t border-b border-[#DCC6A5]/20 py-6"
               variants={fadeInRight}
             >
@@ -337,7 +337,7 @@ export default function ProductDetail() {
             </motion.div>
 
             {/* Add to Cart */}
-            <motion.div 
+            <motion.div
               className="space-y-4"
               variants={fadeInRight}
             >
@@ -369,7 +369,7 @@ export default function ProductDetail() {
             </motion.div>
 
             {/* Trust Badges */}
-            <motion.div 
+            <motion.div
               className="bg-white border border-[#DCC6A5]/20 rounded-lg p-6 space-y-4"
               variants={fadeInRight}
             >

@@ -9,18 +9,18 @@ import { CheckCircle, Package, Truck, MapPin, Phone, Mail, Sparkles, Home, Shopp
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const orderId = searchParams.get('orderId');
-  
+
   const [orderDetails, setOrderDetails] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchOrderDetails = async () => {
       if (!orderId) return;
-      
+
       try {
         const response = await fetch(`/api/orders?orderId=${orderId}`);
         const data = await response.json();
-        
+
         if (data.success) {
           setOrderDetails(data.data);
         }
@@ -76,7 +76,7 @@ function OrderSuccessContent() {
     <div className="min-h-screen bg-[#F4EDE4] py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Success Header */}
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial="hidden"
           animate="visible"
@@ -91,7 +91,7 @@ function OrderSuccessContent() {
             </div>
           </motion.div>
 
-          <h1 
+          <h1
             className="text-4xl sm:text-5xl font-serif text-[#DCC6A5] mb-4"
             style={{ fontFamily: 'Playfair Display, serif' }}
           >
@@ -108,20 +108,20 @@ function OrderSuccessContent() {
         </motion.div>
 
         {/* Order Timeline */}
-        <motion.div 
+        <motion.div
           className="bg-white rounded-lg border border-[#DCC6A5]/20 shadow-lg p-8 mb-8"
           initial="hidden"
           animate="visible"
           variants={fadeInUp}
         >
-          <h2 
+          <h2
             className="text-2xl font-serif text-[#DCC6A5] mb-6"
             style={{ fontFamily: 'Playfair Display, serif' }}
           >
             What Happens Next?
           </h2>
 
-          <motion.div 
+          <motion.div
             className="space-y-6"
             variants={staggerContainer}
           >
@@ -151,14 +151,14 @@ function OrderSuccessContent() {
                 status: "upcoming"
               }
             ].map((step, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 className="flex items-start gap-4"
                 variants={fadeInUp}
               >
                 <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  step.status === 'completed' 
-                    ? 'bg-green-100' 
+                  step.status === 'completed'
+                    ? 'bg-green-100'
                     : step.status === 'current'
                     ? 'bg-[#DCC6A5]/20'
                     : 'bg-gray-100'
@@ -191,13 +191,13 @@ function OrderSuccessContent() {
 
         {/* Order Details */}
         {orderDetails && (
-          <motion.div 
+          <motion.div
             className="bg-white rounded-lg border border-[#DCC6A5]/20 shadow-lg p-8 mb-8"
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
           >
-            <h2 
+            <h2
               className="text-2xl font-serif text-[#DCC6A5] mb-6"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
@@ -249,8 +249,8 @@ function OrderSuccessContent() {
               <div className="space-y-4">
                 {orderDetails.items.map((item: any, index: number) => (
                   <div key={index} className="flex gap-4">
-                    <img 
-                      src={item.image} 
+                    <img
+                      src={item.image}
                       alt={item.productName}
                       className="w-16 h-16 object-cover rounded-md border border-[#DCC6A5]/20"
                     />
@@ -259,7 +259,7 @@ function OrderSuccessContent() {
                       <p className="text-sm text-[#4B4B4B]">Quantity: {item.quantity}</p>
                     </div>
                     <p className="font-semibold text-[#DCC6A5]">
-                      Rs {(item.price * item.quantity).toLocaleString('en-IN')}
+                      Rs {(item.price * item.quantity).toLocaleString('en-PK')}
                     </p>
                   </div>
                 ))}
@@ -270,7 +270,7 @@ function OrderSuccessContent() {
             <div className="border-t border-[#DCC6A5]/30 mt-6 pt-6 space-y-2">
               <div className="flex justify-between text-[#4B4B4B]">
                 <span>Subtotal</span>
-                <span>Rs {orderDetails.subtotal.toLocaleString('en-IN')}</span>
+                <span>Rs {orderDetails.subtotal.toLocaleString('en-PK')}</span>
               </div>
               <div className="flex justify-between text-[#4B4B4B]">
                 <span>Shipping</span>
@@ -278,14 +278,14 @@ function OrderSuccessContent() {
               </div>
               <div className="flex justify-between text-xl font-semibold text-[#000000] pt-2 border-t border-[#DCC6A5]/30">
                 <span>Total (COD)</span>
-                <span className="text-[#DCC6A5]">Rs {orderDetails.total.toLocaleString('en-IN')}</span>
+                <span className="text-[#DCC6A5]">Rs {orderDetails.total.toLocaleString('en-PK')}</span>
               </div>
             </div>
           </motion.div>
         )}
 
         {/* Important Information */}
-        <motion.div 
+        <motion.div
           className="bg-gradient-to-br from-[#DCC6A5]/10 to-[#F4EDE4] rounded-lg border border-[#DCC6A5]/20 p-6 mb-8"
           initial="hidden"
           animate="visible"
@@ -320,7 +320,7 @@ function OrderSuccessContent() {
         </motion.div>
 
         {/* Action Buttons */}
-        <motion.div 
+        <motion.div
           className="flex flex-col sm:flex-row gap-4"
           initial="hidden"
           animate="visible"
@@ -349,7 +349,7 @@ function OrderSuccessContent() {
         </motion.div>
 
         {/* Contact Support */}
-        <motion.div 
+        <motion.div
           className="text-center mt-8 text-[#4B4B4B]"
           initial="hidden"
           animate="visible"

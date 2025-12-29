@@ -47,7 +47,7 @@ export default function CheckoutPage() {
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!isFormValid || isSubmitting) return;
 
     setIsSubmitting(true);
@@ -91,11 +91,11 @@ export default function CheckoutPage() {
       });
 
       const data = await response.json();
-      
+
       if (data.success) {
         setOrderPlaced(true);
         clearCart();
-        
+
         // Redirect to success page after 2 seconds
         setTimeout(() => {
           router.push(`/checkout/success?orderId=${data.orderId}`);
@@ -114,8 +114,8 @@ export default function CheckoutPage() {
   // Animation Variants
   const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 0.5, ease: "easeOut" as const }
     }
@@ -136,13 +136,13 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen bg-[#F4EDE4] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <motion.div
             className="text-center"
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
           >
-            <h1 
+            <h1
               className="text-4xl font-serif text-[#DCC6A5] mb-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
@@ -170,7 +170,7 @@ export default function CheckoutPage() {
   if (orderPlaced) {
     return (
       <div className="min-h-screen bg-[#F4EDE4] flex items-center justify-center py-16">
-        <motion.div 
+        <motion.div
           className="text-center"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -185,7 +185,7 @@ export default function CheckoutPage() {
               <Check className="w-12 h-12 text-green-600" />
             </div>
           </motion.div>
-          <h2 
+          <h2
             className="text-3xl font-serif text-[#DCC6A5] mb-4"
             style={{ fontFamily: 'Playfair Display, serif' }}
           >
@@ -201,7 +201,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-[#F4EDE4] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="mb-8"
           initial="hidden"
           animate="visible"
@@ -214,10 +214,10 @@ export default function CheckoutPage() {
             <ArrowLeft size={20} />
             <span>Back to Cart</span>
           </Link>
-          
+
           <div className="flex items-center gap-3 mb-2">
             <Sparkles className="w-8 h-8 text-[#DCC6A5]" />
-            <h1 
+            <h1
               className="text-3xl sm:text-4xl font-serif text-[#DCC6A5]"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
@@ -232,7 +232,7 @@ export default function CheckoutPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Checkout Form */}
-          <motion.div 
+          <motion.div
             className="space-y-6"
             initial="hidden"
             animate="visible"
@@ -240,11 +240,11 @@ export default function CheckoutPage() {
           >
             <form onSubmit={handlePlaceOrder} className="space-y-6">
               {/* Contact Information */}
-              <motion.div 
+              <motion.div
                 className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-sm"
                 variants={fadeInUp}
               >
-                <h2 
+                <h2
                   className="text-xl font-serif text-[#DCC6A5] mb-4"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
@@ -264,11 +264,11 @@ export default function CheckoutPage() {
               </motion.div>
 
               {/* Shipping Address */}
-              <motion.div 
+              <motion.div
                 className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-sm"
                 variants={fadeInUp}
               >
-                <h2 
+                <h2
                   className="text-xl font-serif text-[#DCC6A5] mb-4"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
@@ -356,11 +356,11 @@ export default function CheckoutPage() {
               </motion.div>
 
               {/* Payment Method Info */}
-              <motion.div 
+              <motion.div
                 className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-sm"
                 variants={fadeInUp}
               >
-                <h2 
+                <h2
                   className="text-xl font-serif text-[#DCC6A5] mb-4"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
@@ -395,7 +395,7 @@ export default function CheckoutPage() {
                   </>
                 ) : (
                   <>
-                    <span>Place Order - ₹{total.toLocaleString('en-IN')}</span>
+                    <span>Place Order - RS {total.toLocaleString('en-PK')}</span>
                   </>
                 )}
               </motion.button>
@@ -403,20 +403,20 @@ export default function CheckoutPage() {
           </motion.div>
 
           {/* Order Summary */}
-          <motion.div 
+          <motion.div
             className="lg:sticky lg:top-8 lg:h-fit"
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
           >
             <div className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-lg">
-              <h2 
+              <h2
                 className="text-2xl font-serif text-[#DCC6A5] mb-6"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
                 Order Summary
               </h2>
-              
+
               {/* Items */}
               <div className="space-y-4 mb-6 max-h-64 overflow-y-auto">
                 {items.map((item) => (
@@ -446,27 +446,27 @@ export default function CheckoutPage() {
                       )}
                     </div>
                     <div className="text-sm font-semibold text-[#DCC6A5]">
-                      ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
+                      RS {(item.product.price * item.quantity).toLocaleString('en-PK')}
                     </div>
                   </div>
                 ))}
               </div>
-              
+
               {/* Totals */}
               <div className="space-y-3 pt-4 border-t border-[#DCC6A5]/30">
                 <div className="flex justify-between text-sm">
                   <span className="text-[#4B4B4B]">Subtotal</span>
-                  <span className="font-medium text-[#000000]">₹{subtotal.toLocaleString('en-IN')}</span>
+                  <span className="font-medium text-[#000000]">RS{subtotal.toLocaleString('en-PK')}</span>
                 </div>
-                
+
                 <div className="flex justify-between text-sm">
                   <span className="text-[#4B4B4B]">Shipping</span>
                   <span className="font-medium text-green-600">Free</span>
                 </div>
-                
+
                 <div className="flex justify-between text-xl font-semibold text-[#000000] pt-3 border-t border-[#DCC6A5]/30">
                   <span>Total</span>
-                  <span className="text-[#DCC6A5]">₹{total.toLocaleString('en-IN')}</span>
+                  <span className="text-[#DCC6A5]">RS {total.toLocaleString('en-PK')}</span>
                 </div>
               </div>
 

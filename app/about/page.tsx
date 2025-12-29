@@ -118,7 +118,7 @@ export default function AboutPage() {
                   the artistry of traditional jewellery-making while embracing contemporary design.
                 </p>
                 <p>
-                  Every piece at Zaura tells a story—a story of dedication, precision, and the pursuit 
+                  Every piece at Zaura tells a story. a story of dedication, precision, and the pursuit 
                   of perfection. From selecting the finest materials to employing master craftsmen, we 
                   ensure that each creation is not just jewellery, but a cherished heirloom.
                 </p>

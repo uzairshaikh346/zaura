@@ -18,8 +18,8 @@ export default function CartPage() {
   // Animation Variants
   const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       y: 0,
       transition: { duration: 0.5, ease: "easeOut" as const }
     }
@@ -38,8 +38,8 @@ export default function CartPage() {
 
   const scaleIn = {
     hidden: { opacity: 0, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       scale: 1,
       transition: { duration: 0.4, ease: "easeOut" as const }
     }
@@ -49,7 +49,7 @@ export default function CartPage() {
     return (
       <div className="min-h-screen bg-[#F4EDE4] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <motion.div
             className="text-center"
             initial="hidden"
             animate="visible"
@@ -61,7 +61,7 @@ export default function CartPage() {
             >
               <ShoppingBag size={80} className="mx-auto text-[#DCC6A5]/30 mb-6" />
             </motion.div>
-            <h1 
+            <h1
               className="text-4xl font-serif text-[#DCC6A5] mb-4"
               style={{ fontFamily: 'Playfair Display, serif' }}
             >
@@ -89,7 +89,7 @@ export default function CartPage() {
     <div className="min-h-screen bg-[#F4EDE4] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="mb-8"
           initial="hidden"
           animate="visible"
@@ -106,7 +106,7 @@ export default function CartPage() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <Sparkles className="w-8 h-8 text-[#DCC6A5]" />
-              <h1 
+              <h1
                 className="text-3xl sm:text-4xl font-serif text-[#DCC6A5]"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
@@ -130,7 +130,7 @@ export default function CartPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Cart Items */}
-          <motion.div 
+          <motion.div
             className="lg:col-span-2"
             initial="hidden"
             animate="visible"
@@ -138,7 +138,7 @@ export default function CartPage() {
           >
             <div className="bg-white rounded-lg border border-[#DCC6A5]/20 overflow-hidden shadow-md">
               <div className="p-6 border-b border-[#DCC6A5]/20 bg-[#F4EDE4]/30">
-                <h2 
+                <h2
                   className="text-xl font-serif text-[#000000]"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
@@ -148,8 +148,8 @@ export default function CartPage() {
 
               <AnimatePresence mode="popLayout">
                 {items.map((item, index) => (
-                  <motion.div 
-                    key={item.id} 
+                  <motion.div
+                    key={item.id}
                     className="p-6 border-b border-[#DCC6A5]/10 last:border-b-0"
                     variants={scaleIn}
                     initial={{ opacity: 0, y: 20 }}
@@ -159,7 +159,7 @@ export default function CartPage() {
                     layout
                   >
                     <div className="flex gap-4">
-                      <motion.div 
+                      <motion.div
                         className="flex-shrink-0"
                         whileHover={{ scale: 1.05 }}
                       >
@@ -186,7 +186,7 @@ export default function CartPage() {
                               </p>
                             )}
                             <p className="font-semibold text-[#DCC6A5] text-lg">
-                              ₹{item.product.price.toLocaleString('en-IN')}
+                              RS {item.product.price.toLocaleString('en-PK')}
                             </p>
                           </div>
 
@@ -214,7 +214,7 @@ export default function CartPage() {
                             >
                               <Minus size={16} />
                             </motion.button>
-                            <motion.span 
+                            <motion.span
                               className="text-sm font-semibold w-10 text-center text-[#000000]"
                               key={item.quantity}
                               initial={{ scale: 1.3 }}
@@ -232,7 +232,7 @@ export default function CartPage() {
                             </motion.button>
                           </div>
                           <span className="text-sm font-semibold text-[#000000]">
-                            ₹{(item.product.price * item.quantity).toLocaleString('en-IN')}
+                            RS {(item.product.price * item.quantity).toLocaleString('en-PK')}
                           </span>
                         </div>
                       </div>
@@ -244,14 +244,14 @@ export default function CartPage() {
           </motion.div>
 
           {/* Order Summary */}
-          <motion.div 
+          <motion.div
             className="lg:sticky lg:top-8 lg:h-fit"
             initial="hidden"
             animate="visible"
             variants={fadeInUp}
           >
             <div className="bg-white p-6 rounded-lg border border-[#DCC6A5]/20 shadow-lg">
-              <h2 
+              <h2
                 className="text-2xl font-serif text-[#DCC6A5] mb-6"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
@@ -263,7 +263,7 @@ export default function CartPage() {
                   <span className="text-[#4B4B4B]">
                     Subtotal ({items.length} {items.length === 1 ? 'item' : 'items'})
                   </span>
-                  <span className="font-medium text-[#000000]">₹{subtotal.toLocaleString('en-IN')}</span>
+                  <span className="font-medium text-[#000000]">RS {subtotal.toLocaleString('en-PK')}</span>
                 </div>
 
                 <div className="flex justify-between text-sm">
@@ -271,14 +271,14 @@ export default function CartPage() {
                   <span className="font-medium text-green-600">Free</span>
                 </div>
 
-                <motion.div 
+                <motion.div
                   className="flex justify-between text-xl font-semibold text-[#000000] pt-4 border-t border-[#DCC6A5]/30"
                   initial={{ scale: 0.9 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 200 }}
                 >
                   <span>Total</span>
-                  <span className="text-[#DCC6A5]">₹{total.toLocaleString('en-IN')}</span>
+                  <span className="text-[#DCC6A5]">RS {total.toLocaleString('en-PK')}</span>
                 </motion.div>
               </div>
 

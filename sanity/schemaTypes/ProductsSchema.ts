@@ -232,7 +232,7 @@ export const order = defineType({
     prepare({ orderNumber, customerName, total, status }) {
       return {
         title: `${orderNumber} - ${customerName}`,
-        subtitle: `Rs ${total.toLocaleString('en-IN')} - ${status}`,
+        subtitle: `Rs ${total.toLocaleString('en-PK')} - ${status}`,
       };
     },
   },

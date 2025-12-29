@@ -22,7 +22,7 @@ export default function OrderDetailPage() {
         setLoading(true);
         const response = await fetch(`/api/orders?orderId=${orderId}`);
         const data = await response.json();
-        
+
         if (data.success) {
           setOrder(data.data);
           setNewStatus(data.data.status);
@@ -120,7 +120,7 @@ export default function OrderDetailPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4EDE4] flex items-center justify-center">
-        <motion.div 
+        <motion.div
           className="w-16 h-16 border-4 border-[#DCC6A5] border-t-transparent rounded-full"
           animate={{ rotate: 360 }}
           transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -148,7 +148,7 @@ export default function OrderDetailPage() {
     <div className="min-h-screen bg-[#F4EDE4] py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="mb-8"
           initial="hidden"
           animate="visible"
@@ -166,7 +166,7 @@ export default function OrderDetailPage() {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <Sparkles className="w-8 h-8 text-[#DCC6A5]" />
-                <h1 
+                <h1
                   className="text-3xl sm:text-4xl font-serif text-[#DCC6A5]"
                   style={{ fontFamily: 'Playfair Display, serif' }}
                 >
@@ -185,13 +185,13 @@ export default function OrderDetailPage() {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
             {/* Customer Information */}
-            <motion.div 
+            <motion.div
               className="bg-white rounded-lg border border-[#DCC6A5]/20 shadow-sm p-6"
               initial="hidden"
               animate="visible"
               variants={fadeInUp}
             >
-              <h2 
+              <h2
                 className="text-xl font-serif text-[#DCC6A5] mb-4"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
@@ -234,13 +234,13 @@ export default function OrderDetailPage() {
             </motion.div>
 
             {/* Order Items */}
-            <motion.div 
+            <motion.div
               className="bg-white rounded-lg border border-[#DCC6A5]/20 shadow-sm p-6"
               initial="hidden"
               animate="visible"
               variants={fadeInUp}
             >
-              <h2 
+              <h2
                 className="text-xl font-serif text-[#DCC6A5] mb-4"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
@@ -250,7 +250,7 @@ export default function OrderDetailPage() {
               <div className="space-y-4">
                 {order.items.map((item: any, index: number) => (
                   <div key={index} className="flex gap-4 pb-4 border-b border-[#DCC6A5]/20 last:border-b-0">
-                    <img 
+                    <img
                       src={item.image}
                       alt={item.productName}
                       className="w-20 h-20 object-cover rounded-lg border border-[#DCC6A5]/20"
@@ -259,12 +259,12 @@ export default function OrderDetailPage() {
                       <h4 className="font-medium text-[#000000] mb-1">{item.productName}</h4>
                       <p className="text-sm text-[#4B4B4B]">Quantity: {item.quantity}</p>
                       <p className="text-sm text-[#4B4B4B]">
-                        Price: Rs {item.price.toLocaleString('en-IN')}
+                        Price: Rs {item.price.toLocaleString('en-PK')}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="font-semibold text-[#DCC6A5]">
-                        Rs {(item.price * item.quantity).toLocaleString('en-IN')}
+                        Rs {(item.price * item.quantity).toLocaleString('en-PK')}
                       </p>
                     </div>
                   </div>
@@ -276,13 +276,13 @@ export default function OrderDetailPage() {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Order Summary */}
-            <motion.div 
+            <motion.div
               className="bg-white rounded-lg border border-[#DCC6A5]/20 shadow-sm p-6"
               initial="hidden"
               animate="visible"
               variants={fadeInUp}
             >
-              <h2 
+              <h2
                 className="text-xl font-serif text-[#DCC6A5] mb-4"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >
@@ -307,7 +307,7 @@ export default function OrderDetailPage() {
               <div className="border-t border-[#DCC6A5]/30 pt-4 space-y-2">
                 <div className="flex justify-between text-[#4B4B4B]">
                   <span>Subtotal</span>
-                  <span>Rs {order.subtotal.toLocaleString('en-IN')}</span>
+                  <span>Rs {order.subtotal.toLocaleString('en-PK')}</span>
                 </div>
                 <div className="flex justify-between text-[#4B4B4B]">
                   <span>Shipping</span>
@@ -315,19 +315,19 @@ export default function OrderDetailPage() {
                 </div>
                 <div className="flex justify-between text-xl font-semibold text-[#000000] pt-2 border-t border-[#DCC6A5]/30">
                   <span>Total</span>
-                  <span className="text-[#DCC6A5]">Rs {order.total.toLocaleString('en-IN')}</span>
+                  <span className="text-[#DCC6A5]">Rs {order.total.toLocaleString('en-PK')}</span>
                 </div>
               </div>
             </motion.div>
 
             {/* Update Status */}
-            <motion.div 
+            <motion.div
               className="bg-white rounded-lg border border-[#DCC6A5]/20 shadow-sm p-6"
               initial="hidden"
               animate="visible"
               variants={fadeInUp}
             >
-              <h2 
+              <h2
                 className="text-xl font-serif text-[#DCC6A5] mb-4"
                 style={{ fontFamily: 'Playfair Display, serif' }}
               >

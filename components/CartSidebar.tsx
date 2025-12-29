@@ -30,7 +30,7 @@ const CartSidebar = () => {
           />
 
           {/* Sidebar */}
-          <motion.div 
+          <motion.div
             className="fixed right-0 top-0 h-full w-full max-w-md bg-[#F4EDE4] shadow-2xl z-50"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -39,7 +39,7 @@ const CartSidebar = () => {
           >
             <div className="flex flex-col h-full">
               {/* Header */}
-              <motion.div 
+              <motion.div
                 className="flex items-center justify-between p-6 border-b border-[#DCC6A5]/30 bg-white"
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ const CartSidebar = () => {
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-[#DCC6A5]" />
-                  <h2 
+                  <h2
                     className="text-xl font-serif text-[#DCC6A5]"
                     style={{ fontFamily: 'Playfair Display, serif' }}
                   >
@@ -69,7 +69,7 @@ const CartSidebar = () => {
               <div className="flex-1 overflow-y-auto p-6">
                 <AnimatePresence mode="wait">
                   {items.length === 0 ? (
-                    <motion.div 
+                    <motion.div
                       className="text-center py-12"
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
@@ -82,7 +82,7 @@ const CartSidebar = () => {
                       >
                         <ShoppingBag size={64} className="mx-auto text-[#DCC6A5]/30 mb-4" />
                       </motion.div>
-                      <h3 
+                      <h3
                         className="text-xl font-serif text-[#DCC6A5] mb-2"
                         style={{ fontFamily: 'Playfair Display, serif' }}
                       >
@@ -100,7 +100,7 @@ const CartSidebar = () => {
                       </Link>
                     </motion.div>
                   ) : (
-                    <motion.div 
+                    <motion.div
                       className="space-y-4"
                       initial="hidden"
                       animate="visible"
@@ -113,13 +113,13 @@ const CartSidebar = () => {
                       }}
                     >
                       {items.map((item, index) => (
-                        <motion.div 
-                          key={item.id} 
+                        <motion.div
+                          key={item.id}
                           className="flex gap-4 p-4 bg-white rounded-lg border border-[#DCC6A5]/20 shadow-sm"
                           variants={{
                             hidden: { opacity: 0, x: 50 },
-                            visible: { 
-                              opacity: 1, 
+                            visible: {
+                              opacity: 1,
                               x: 0,
                               transition: { duration: 0.3 }
                             }
@@ -130,7 +130,7 @@ const CartSidebar = () => {
                           exit={{ opacity: 0, x: -50 }}
                           transition={{ delay: index * 0.1 }}
                         >
-                          <motion.div 
+                          <motion.div
                             className="flex-shrink-0"
                             whileHover={{ scale: 1.05 }}
                           >
@@ -149,13 +149,13 @@ const CartSidebar = () => {
                             </h3>
                             {(item.selectedColor || item.selectedSize) && (
                               <p className="text-xs text-[#4B4B4B] mb-2">
-                                {item.selectedColor && item.selectedColor} 
-                                {item.selectedColor && item.selectedSize && ' • '} 
+                                {item.selectedColor && item.selectedColor}
+                                {item.selectedColor && item.selectedSize && ' • '}
                                 {item.selectedSize && item.selectedSize}
                               </p>
                             )}
                             <p className="font-semibold text-[#DCC6A5]">
-                              Rs {item.product.price.toLocaleString('en-IN')}
+                              Rs {item.product.price.toLocaleString('en-PK')}
                             </p>
 
                             {/* Quantity Controls */}
@@ -169,7 +169,7 @@ const CartSidebar = () => {
                               >
                                 <Minus size={14} />
                               </motion.button>
-                              <motion.span 
+                              <motion.span
                                 className="text-sm font-semibold w-8 text-center text-[#000000]"
                                 key={item.quantity}
                                 initial={{ scale: 1.3 }}
@@ -205,7 +205,7 @@ const CartSidebar = () => {
               {/* Footer */}
               <AnimatePresence>
                 {items.length > 0 && (
-                  <motion.div 
+                  <motion.div
                     className="border-t border-[#DCC6A5]/30 p-6 bg-white space-y-4"
                     initial={{ opacity: 0, y: 50 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -215,20 +215,20 @@ const CartSidebar = () => {
                     <div className="space-y-2">
                       <div className="flex justify-between text-sm text-[#4B4B4B]">
                         <span>Subtotal</span>
-                        <span>Rs {total.toLocaleString('en-IN')}</span>
+                        <span>Rs {total.toLocaleString('en-PK')}</span>
                       </div>
                       <div className="flex justify-between text-sm text-[#4B4B4B]">
                         <span>Shipping</span>
                         <span className="text-green-600 font-medium">Free</span>
                       </div>
-                      <motion.div 
+                      <motion.div
                         className="flex justify-between font-semibold text-lg border-t border-[#DCC6A5]/30 pt-3 text-[#000000]"
                         initial={{ scale: 0.9 }}
                         animate={{ scale: 1 }}
                         transition={{ type: 'spring', stiffness: 200 }}
                       >
                         <span>Total</span>
-                        <span className="text-[#DCC6A5]">Rs {finalTotal.toLocaleString('en-IN')}</span>
+                        <span className="text-[#DCC6A5]">Rs {finalTotal.toLocaleString('en-PK')}</span>
                       </motion.div>
                     </div>
 
