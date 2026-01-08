@@ -85,11 +85,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </h3>
         <div className="flex items-center space-x-2">
           <span className="text-lg font-semibold text-neutral-900">
-            ${product.price.toFixed(2)}
+            Rs {product.price.toFixed(2)}
           </span>
           {product.originalPrice && (
             <span className="text-sm text-neutral-500 line-through">
-              ${product.originalPrice.toFixed(2)}
+              Rs {product.originalPrice.toFixed(2)}
             </span>
           )}
         </div>
