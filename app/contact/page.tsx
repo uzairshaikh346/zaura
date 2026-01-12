@@ -165,7 +165,7 @@ export default function ContactPage() {
                   {
                     icon: Phone,
                     title: "Call Us",
-                    content: ["+92 300 1234567", "+92 321 9876543", "Mon-Sat: 10:00 AM - 8:00 PM"]
+                    content: ["03147832252", "03147832252", "Mon-Sat: 10:00 AM - 8:00 PM"]
                   },
                   {
                     icon: Mail,
