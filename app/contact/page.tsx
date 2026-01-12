@@ -170,7 +170,7 @@ export default function ContactPage() {
                   {
                     icon: Mail,
                     title: "Email Us",
-                    content: ["info@zaura.com", "support@zaura.com"]
+                    content: ["zaura8098@gmail.com", "zaura8098@gmail.com"]
                   },
                   {
                     icon: Clock,
